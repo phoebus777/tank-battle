@@ -5,7 +5,7 @@ class Player extends Tank {
     this.fireRate = CONFIG.PLAYER_FIRE_RATE;
   }
 
-  update(keys, map) {
+  update(keys, map, enemies) {
     let moved = false;
     let newDir = this.dir;
 
@@ -24,7 +24,18 @@ class Player extends Tank {
       ny = clamp(ny, 0, CONFIG.CANVAS_HEIGHT - this.size);
 
       const testRect = { x: nx, y: ny, w: this.size, h: this.size };
-      if (!map.collides(testRect)) {
+      let blocked = map.collides(testRect);
+
+      if (!blocked && enemies) {
+        for (const enemy of enemies) {
+          if (enemy.alive && rectCollision(testRect, enemy.getRect())) {
+            blocked = true;
+            break;
+          }
+        }
+      }
+
+      if (!blocked) {
         this.x = nx;
         this.y = ny;
       }

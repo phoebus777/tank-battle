@@ -113,7 +113,12 @@ class GameMap {
             ctx.fillStyle = this.baseAlive ? '#f1c40f' : '#555';
             ctx.fillRect(x, y, ts, ts);
             ctx.fillStyle = this.baseAlive ? '#f39c12' : '#333';
-            ctx.fillRect(x + 4, y + 4, ts - 8, ts - 8);
+            ctx.fillRect(x + 3, y + 3, ts - 6, ts - 6);
+            if (this.baseAlive) {
+              this.drawEagle(ctx, x, y, ts);
+            } else {
+              this.drawBrokenEagle(ctx, x, y, ts);
+            }
             break;
         }
       }
@@ -137,6 +142,58 @@ class GameMap {
       }
     }
     return false;
+  }
+
+  drawEagle(ctx, x, y, ts) {
+    const cx = x + ts / 2;
+    const cy = y + ts / 2;
+    ctx.fillStyle = '#2c3e50';
+    // 身体
+    ctx.beginPath();
+    ctx.ellipse(cx, cy + 2, 6, 8, 0, 0, Math.PI * 2);
+    ctx.fill();
+    // 头部
+    ctx.beginPath();
+    ctx.arc(cx, cy - 6, 4, 0, Math.PI * 2);
+    ctx.fill();
+    // 翅膀
+    ctx.fillStyle = '#34495e';
+    ctx.beginPath();
+    ctx.ellipse(cx - 7, cy, 4, 6, -0.3, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.ellipse(cx + 7, cy, 4, 6, 0.3, 0, Math.PI * 2);
+    ctx.fill();
+    // 喙
+    ctx.fillStyle = '#e67e22';
+    ctx.beginPath();
+    ctx.moveTo(cx, cy - 8);
+    ctx.lineTo(cx - 2, cy - 5);
+    ctx.lineTo(cx + 2, cy - 5);
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  drawBrokenEagle(ctx, x, y, ts) {
+    const cx = x + ts / 2;
+    const cy = y + ts / 2;
+    ctx.strokeStyle = '#555';
+    ctx.lineWidth = 2;
+    // 碎裂效果
+    ctx.beginPath();
+    ctx.moveTo(cx - 8, cy - 8);
+    ctx.lineTo(cx + 2, cy);
+    ctx.lineTo(cx - 4, cy + 8);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(cx + 8, cy - 8);
+    ctx.lineTo(cx - 2, cy + 2);
+    ctx.lineTo(cx + 6, cy + 8);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(cx, cy - 10);
+    ctx.lineTo(cx, cy + 10);
+    ctx.stroke();
   }
 
   bulletHit(bullet) {

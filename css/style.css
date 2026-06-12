@@ -5,35 +5,43 @@
 }
 
 body {
-  background: #1a1a2e;
+  background: #0f0f23;
   display: flex;
   justify-content: center;
   align-items: center;
   min-height: 100vh;
-  font-family: 'Courier New', monospace;
+  font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
   color: #eee;
 }
 
 #game-container {
   position: relative;
-  width: 780px;
-  height: 620px;
+  width: 624px;
+  background: #1a1a2e;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 0 40px rgba(233, 69, 96, 0.3);
 }
 
 #game-canvas {
   display: block;
   background: #000;
-  border: 2px solid #444;
+  width: 100%;
 }
 
 #hud {
   display: flex;
   justify-content: space-between;
-  padding: 8px 12px;
-  background: #16213e;
-  border: 1px solid #444;
-  border-top: none;
+  padding: 10px 16px;
+  background: linear-gradient(180deg, #16213e 0%, #0f3460 100%);
   font-size: 14px;
+  font-weight: 500;
+}
+
+#hud span {
+  padding: 4px 10px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
 }
 
 #start-screen,
@@ -43,44 +51,52 @@ body {
   top: 0;
   left: 0;
   width: 100%;
-  height: calc(100% - 40px);
+  height: calc(100% - 44px);
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  background: rgba(0, 0, 0, 0.85);
+  background: rgba(0, 0, 0, 0.9);
   z-index: 10;
+  backdrop-filter: blur(4px);
 }
 
 #start-screen h1,
 #game-over-screen h1,
 #win-screen h1 {
-  font-size: 48px;
-  margin-bottom: 20px;
+  font-size: 52px;
+  margin-bottom: 16px;
   color: #e94560;
+  text-shadow: 0 0 20px rgba(233, 69, 96, 0.5);
+  letter-spacing: 4px;
 }
 
 #start-screen p,
 #game-over-screen p,
 #win-screen p {
-  font-size: 16px;
-  margin-bottom: 30px;
-  color: #aaa;
+  font-size: 15px;
+  margin-bottom: 28px;
+  color: #8892b0;
 }
 
 button {
-  padding: 12px 32px;
-  font-size: 18px;
+  padding: 12px 36px;
+  font-size: 16px;
   font-family: inherit;
-  background: #e94560;
+  font-weight: 600;
+  background: linear-gradient(135deg, #e94560 0%, #c73652 100%);
   color: #fff;
   border: none;
+  border-radius: 6px;
   cursor: pointer;
-  transition: background 0.2s;
+  transition: all 0.2s;
+  text-transform: uppercase;
+  letter-spacing: 2px;
 }
 
 button:hover {
-  background: #c73652;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(233, 69, 96, 0.4);
 }
 
 .hidden {

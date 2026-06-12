@@ -8,7 +8,7 @@ class Enemy extends Tank {
     this.dir = [DIRECTION.UP, DIRECTION.DOWN, DIRECTION.LEFT, DIRECTION.RIGHT][randomInt(0, 3)];
   }
 
-  update(map, player, bullets, now) {
+  update(map, player, enemies, bullets, now) {
     this.moveTimer += 16;
 
     if (this.moveTimer >= this.moveInterval) {
@@ -35,7 +35,22 @@ class Enemy extends Tank {
     ny = clamp(ny, 0, CONFIG.CANVAS_HEIGHT - this.size);
 
     const testRect = { x: nx, y: ny, w: this.size, h: this.size };
-    if (!map.collides(testRect)) {
+    let blocked = map.collides(testRect);
+
+    if (!blocked) {
+      for (const other of enemies) {
+        if (other !== this && other.alive && rectCollision(testRect, other.getRect())) {
+          blocked = true;
+          break;
+        }
+      }
+    }
+
+    if (!blocked && player.alive && rectCollision(testRect, player.getRect())) {
+      blocked = true;
+    }
+
+    if (!blocked) {
       this.x = nx;
       this.y = ny;
     } else {

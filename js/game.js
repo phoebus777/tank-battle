@@ -107,7 +107,7 @@ class Game {
     }
 
     if (this.player.alive) {
-      this.player.update(this.keys, this.map);
+      this.player.update(this.keys, this.map, this.enemies);
     }
 
     this.spawnTimer += dt;
@@ -117,7 +117,7 @@ class Game {
     }
 
     for (const enemy of this.enemies) {
-      enemy.update(this.map, this.player, this.bullets, now);
+      enemy.update(this.map, this.player, this.enemies, this.bullets, now);
     }
 
     for (const bullet of this.bullets) {
